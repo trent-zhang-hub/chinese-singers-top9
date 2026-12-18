@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>华语歌手 · 我最喜欢的九位歌手</title>
+  <meta name="description" content="收录内地、香港、台湾120位代表性男女歌手，通过四轮进阶选择生成你的个人华语歌手喜好度 Top 9 排名与听歌品味画像。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Apple.com Minimalist Frosted Top Bar -->
+  <nav class="fan-hub-nav" aria-label="顶部导航">
+    <div class="fan-hub-nav__inner">
+      <button type="button" class="hub-brand" id="btn-nav-home" title="回到首页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span>华语歌手偏好榜</span>
+      </button>
+      <div class="hub-nav-actions">
+        <button type="button" class="hub-pill-btn" id="btn-open-roster">歌手名录 (120)</button>
+        <button type="button" class="hub-pill-btn" id="btn-open-guide">赛制说明</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="app">
+    <!-- ==================== SCREEN 1: HOME / SETUP ==================== -->
+    <section class="screen screen--home" id="screen-home">
+      <header class="home-hero">
+        <p class="eyebrow">MANDOPOP &amp; CANTOPOP · PERSONAL TOP 9</p>
+        <h1 class="title">
+          <span id="home-topic-prefix">华语歌手。</span>
+          <span class="title-em">选出你最喜欢的九位。</span>
+        </h1>
+        <p class="subtitle">涵盖内地、香港、台湾 120 位跨世代音乐人，用四轮进阶取舍排出最契合你个人听歌喜好的 Top 9 歌手榜单。</p>
+      </header>
+
+      <!-- Apple Segmented Controls: Gender & Region Scope Filters -->
+      <div class="filter-panel" aria-label="歌手范围筛选">
+        <div class="filter-row">
+          <span class="filter-label">类别</span>
+          <div class="seg-group" id="filter-gender">
+            <button type="button" class="seg-btn is-active" data-gender="all">全部 <small>120</small></button>
+            <button type="button" class="seg-btn" data-gender="female">女歌手 <small>60</small></button>
+            <button type="button" class="seg-btn" data-gender="male">男歌手 <small>60</small></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">地区</span>
+          <div class="seg-group" id="filter-region">
+            <button type="button" class="seg-btn is-active" data-region="all">全部</button>
+            <button type="button" class="seg-btn" data-region="内地">内地</button>
+            <button type="button" class="seg-btn" data-region="港台">港台</button>
+            <button type="button" class="seg-btn" data-region="香港">香港</button>
+            <button type="button" class="seg-btn" data-region="台湾">台湾</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Switch (Quick vs Full) -->
+      <div class="mode-switch" id="mode-switch" role="radiogroup" aria-label="赛制模式">
+        <button type="button" class="mode-card is-active" id="mode-quick" data-mode="quick">
+          <span class="mode-card__title">快速模式</span>
+          <span class="mode-card__desc" id="mode-quick-desc">随机 90 位 · 约 18 轮</span>
+        </button>
+        <button type="button" class="mode-card" id="mode-full" data-mode="full">
+          <span class="mode-card__title">全员登场</span>
+          <span class="mode-card__desc" id="mode-full-desc">120 位全上 · 约 22 轮</span>
+        </button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="home-actions">
+        <button type="button" class="btn btn--primary" id="btn-start">开始评选</button>
+        <button type="button" class="btn btn--resume" id="btn-resume" hidden>继续上次进度</button>
+        <div class="home-sub-actions">
+          <button type="button" class="btn btn--ghost" id="btn-open-import">
+            <span>＋ 添加歌手</span>
+            <span class="badge-count" id="custom-count-badge" hidden>0</span>
+          </button>
+          <button type="button" class="btn btn--ghost" id="btn-home-roster">浏览全部歌手</button>
+        </div>
+      </div>
+
+      <p class="home-meta" id="home-meta">正在载入歌手资料…</p>
+
+      <footer class="home-footer">
+        <div>收录内地、香港、台湾 120 位代表性华语歌手 · 本地极速加载</div>
+        <div>完全基于个人听歌喜好与音乐共鸣生成榜单 · 仅供个人记录与分享</div>
+      </footer>
+    </section>
+
+    <!-- ==================== SCREEN 2: ACTIVE GAMEPLAY ==================== -->
+    <section class="screen screen--game" id="screen-game" hidden>
+      <div class="game-top">
+        <div class="game-head">
+          <div class="game-head__left">
+            <button type="button" class="icon-btn" id="btn-quit" title="暂存并返回首页" aria-label="返回首页">←</button>
+            <span class="round-label" id="round-label">第 01 / 18 轮</span>
+          </div>
+          <div class="game-head__right">
+            <button type="button" class="undo-btn" id="btn-undo" disabled>撤回上一轮</button>
+            <span class="progress-phase" id="phase-label">海选</span>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="game-question">
+          <h2 id="question-text">这 9 位歌手里，选出你最喜欢的 2 位</h2>
+          <p id="question-sub">只偏爱 1 位也可点右下角进下一组，未选歌手后面还有复活赛机会</p>
+        </div>
+      </div>
+
+      <div class="card-stage">
+        <div class="card-grid" id="card-grid" data-count="9"></div>
+      </div>
+
+      <div class="game-foot">
+        <span class="foot-note" id="foot-note">已选 0 / 2 · 点满自动进入下一组</span>
+        <button type="button" class="skip-btn" id="btn-skip">这组无特别偏爱，跳过</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: FINAL RESULT ==================== -->
+    <section class="screen screen--result" id="screen-result" hidden>
+      <header class="result-head">
+        <p class="eyebrow" id="result-eyebrow">PERSONAL TOP 9 · 2026</p>
+        <h2 class="result-title">我的<span id="result-topic-title">华语歌手 · 我最喜欢的九位歌手</span></h2>
+        <p class="result-sub-hint">可通过每张卡片底部的名次选项微调你的个人喜好顺位</p>
+      </header>
+
+      <div class="nine-board">
+        <div class="nine-grid" id="nine-grid"></div>
+        <div class="empty-result" id="empty-result" hidden>
+          这一局你全程跳过，还没有歌手进入榜单。<br />重新开启一局，选出常驻你私人歌单的歌手吧。
+        </div>
+        <div class="result-credit">华语歌手个人喜好 Top 9 · 私人听歌偏好记录</div>
+      </div>
+
+      <!-- Music Taste & Listener Preference Analysis -->
+      <article class="summary-card" id="summary-card">
+        <p class="summary-kicker">LISTENER PROFILE · 你的听歌品味画像</p>
+        <h3 class="summary-headline" id="summary-headline">正在分析你的听歌偏好…</h3>
+        <div class="summary-lines" id="summary-lines"></div>
+        <div class="pill-row" id="summary-pills"></div>
+        <p class="summary-foot" id="summary-foot"></p>
+      </article>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn--primary" id="btn-open-poster">生成个人 Top 9 分享海报</button>
+        <div class="result-actions__row">
+          <button type="button" class="btn btn--ghost" id="btn-again">同范围再测一次</button>
+          <button type="button" class="btn btn--ghost" id="btn-restart">返回首页换范围</button>
+        </div>
+        <button type="button" class="link-btn" id="btn-undo-result">返回上一轮修改结果</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: SHARE POSTER & CAPTION ==================== -->
+    <section class="screen screen--card" id="screen-card" hidden>
+      <!-- 3 Apple Minimalist Finishes + Optional Signature -->
+      <div class="poster-controls">
+        <div class="theme-picker">
+          <span class="theme-picker__label">外观风格</span>
+          <div class="theme-btns" id="poster-theme-btns">
+            <button type="button" class="theme-chip is-active" data-theme="silver">简约银白</button>
+            <button type="button" class="theme-chip" data-theme="space">深空灰黑</button>
+            <button type="button" class="theme-chip" data-theme="titanium">原色钛金</button>
+          </div>
+        </div>
+        <div class="sig-input-row">
+          <label for="poster-sig-input">歌单署名</label>
+          <input type="text" id="poster-sig-input" maxlength="18" placeholder="选填，如：@阿泽的私人歌单" />
+        </div>
+      </div>
+
+      <!-- Live Preview Card -->
+      <div class="share-card" id="share-card" data-theme="silver">
+        <div class="share-card__head">
+          <p class="share-card__kicker" id="share-kicker">PERSONAL TOP 9 · 2026</p>
+          <h3 class="share-card__title" id="share-title">华语歌手 · 我最喜欢的九位歌手</h3>
+          <div class="share-card__tags" id="share-tags"></div>
+        </div>
+        <div class="share-grid" id="share-grid"></div>
+        <div class="share-card__foot">
+          <span id="share-sig-preview">华语歌手个人喜好榜</span>
+          <span>听歌品味测试</span>
+        </div>
+      </div>
+
+      <!-- Copywriting -->
+      <div class="caption-box">
+        <div class="caption-box__head">
+          <span class="caption-box__title">社交平台分享文案</span>
+          <button type="button" class="copy-btn" id="btn-copy-caption">复制文案</button>
+        </div>
+        <div class="caption-text" id="caption-text"></div>
+      </div>
+
+      <div class="card-actions">
+        <button type="button" class="btn btn--primary" id="btn-save-poster">保存 1080P 高清海报</button>
+        <button type="button" class="btn btn--ghost" id="btn-close-poster">返回榜单微调</button>
+        <p class="save-hint" id="save-hint">导出 1080×1920 超清竖版海报，适配小红书、微博与朋友圈直发</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL 1: IMPORT CUSTOM SINGER ==================== -->
+  <div class="modal-backdrop" id="modal-import" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+      <div class="modal-head">
+        <h3 id="import-modal-title">添加自定义歌手</h3>
+        <button type="button" class="icon-btn" id="btn-close-import" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-import">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="inp-singer-name">歌手姓名 *</label>
+              <input type="text" id="inp-singer-name" maxlength="30" placeholder="如：窦唯 / 张悬" required />
+            </div>
+            <div class="form-field">
+              <label for="inp-singer-rep">代表作品（选填）</label>
+              <input type="text" id="inp-singer-rep" maxlength="24" placeholder="如：宝贝" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="inp-singer-gender">歌手类别</label>
+              <select id="inp-singer-gender">
+                <option value="female">女歌手</option>
+                <option value="male">男歌手</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="inp-singer-region">所属地区</label>
+              <select id="inp-singer-region">
+                <option value="内地">中国内地</option>
+                <option value="香港">中国香港</option>
+                <option value="台湾">中国台湾</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="inp-singer-tag">音乐风格标签</label>
+            <select id="inp-singer-tag">
+              <option value="全能唱作人">全能唱作人</option>
+              <option value="时代金曲记忆">时代金曲记忆</option>
+              <option value="极致唱功派">极致唱功派</option>
+              <option value="深情叙事感">深情叙事感</option>
+              <option value="粤语港乐情怀">粤语港乐情怀</option>
+              <option value="诗意人文派">诗意人文派</option>
+              <option value="R&amp;B与律动先锋">R&amp;B与律动先锋</option>
+              <option value="摇滚与乐队魂">摇滚与乐队魂</option>
+              <option value="清亮治愈声线">清亮治愈声线</option>
+              <option value="独立个性审美">独立个性审美</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>歌手照片 *（自动裁切，仅保存在当前浏览器）</label>
+            <label class="upload-drop" for="inp-singer-photo">
+              <img id="import-photo-preview" class="upload-preview" alt="预览" hidden />
+              <span id="import-photo-hint">选择 JPG / PNG / WebP 图片（≤20MB）</span>
+            </label>
+            <input type="file" id="inp-singer-photo" accept="image/jpeg,image/png,image/webp,image/avif" hidden />
+          </div>
+          <button type="submit" class="btn btn--primary" style="width:100%;height:44px;font-size:14px;">添加至评选库</button>
+        </form>
+
+        <div class="custom-list" id="custom-singer-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: 120-SINGER ROSTER BROWSER ==================== -->
+  <div class="modal-backdrop" id="modal-roster" hidden>
+    <div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="roster-modal-title">
+      <div class="modal-head">
+        <h3 id="roster-modal-title">收录歌手名录</h3>
+        <button type="button" class="icon-btn" id="btn-close-roster" aria-label="关闭">✕</button>
+      </div>
+      <div class="roster-toolbar">
+        <input type="text" class="roster-search" id="roster-search" placeholder="搜索歌手姓名、英文名或代表作（如：陈奕迅 / 周杰伦 / 传奇）" />
+        <div class="seg-group" id="roster-filter-tabs">
+          <button type="button" class="seg-btn is-active" data-rf="all">全部</button>
+          <button type="button" class="seg-btn" data-rf="female">女歌手</button>
+          <button type="button" class="seg-btn" data-rf="male">男歌手</button>
+          <button type="button" class="seg-btn" data-rf="内地">内地</button>
+          <button type="button" class="seg-btn" data-rf="香港">香港</button>
+          <button type="button" class="seg-btn" data-rf="台湾">台湾</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="roster-grid" id="roster-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: GAMEPLAY GUIDE ==================== -->
+  <div class="modal-backdrop" id="modal-guide" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+      <div class="modal-head">
+        <h3 id="guide-modal-title">赛制说明</h3>
+        <button type="button" class="icon-btn" id="btn-close-guide" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" style="font-size:13.5px;line-height:1.68;color:var(--ink-2);">
+        <p style="margin-top:0;"><strong>1. 四阶段进阶 + 终极二选一</strong><br />
+          • <strong>海选</strong>：每组 9 位歌手选出你最偏爱的 2 位（也可只选 1 位或跳过）；<br />
+          • <strong>复活赛</strong>：从首轮未选歌手中捞回难舍的遗珠；<br />
+          • <strong>复选 &amp; 决选</strong>：已入围歌手交叉对决，逐步收敛出核心常听阵容；<br />
+          • <strong>卡位加赛 &amp; 榜首决选</strong>：第 9 名平票自动触发 1v1 加赛，最终前两名对决锁定你的个人第一名。
+        </p>
+        <p><strong>2. 桌面端键盘快捷操作</strong><br />
+          评选过程中按数字键 <code>1</code>～<code>9</code> 直接点选对应卡片，按 <code>空格 / 回车</code> 跳过或确认当前已选，按 <code>Z / 退格键</code> 撤回上一轮。
+        </p>
+        <p style="margin-bottom:0;"><strong>3. 自定义补充歌手</strong><br />
+          内置内地、香港、台湾共 120 位代表性男女歌手。如有你的私藏独立音乐人或宝藏歌手未在列表中，可在首页点击「＋ 添加歌手」随时导入参评。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/singers-data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
